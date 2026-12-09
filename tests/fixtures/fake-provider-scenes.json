@@ -1,0 +1,156 @@
+{
+  "format_version": "langgraph-t02-v1",
+  "source": "delta_agent_langgraph_core.llm.fake.FakeChatModel",
+  "env_var": "DELTA_FAKE_PROVIDER",
+  "aux_env": {
+    "DELTA_FAKE_CHUNK_DELAY_MS": "0",
+    "DELTA_FAKE_LONG_REPLY": "0",
+    "DELTA_FAKE_TOOL": "read_file",
+    "DELTA_FAKE_TOOL_ARGS": "{\"path\":\"note.txt\"}"
+  },
+  "scenes": {
+    "scripted": {
+      "description": "无 tool 结果→工具分片；有 tool 结果→终答案分片",
+      "turns": [
+        {
+          "when": "no_tool_result_in_history",
+          "events": [
+            {
+              "type": "tool_call_chunk",
+              "index": 0,
+              "id": "fake_call_1",
+              "name": "read_file",
+              "argsChunk": ""
+            },
+            {
+              "type": "tool_call_chunk",
+              "index": 0,
+              "id": null,
+              "name": null,
+              "argsChunk": "{\"path\":\""
+            },
+            {
+              "type": "tool_call_chunk",
+              "index": 0,
+              "id": null,
+              "name": null,
+              "argsChunk": "note.txt\"}"
+            },
+            {
+              "type": "usage",
+              "inputTokens": 100,
+              "outputTokens": 20
+            }
+          ]
+        },
+        {
+          "when": "has_tool_result_in_history",
+          "events": [
+            {
+              "type": "text_delta",
+              "text": "E2E_FAKE"
+            },
+            {
+              "type": "text_delta",
+              "text": "_DONE：任务"
+            },
+            {
+              "type": "text_delta",
+              "text": "已完成。"
+            },
+            {
+              "type": "usage",
+              "inputTokens": 100,
+              "outputTokens": 20
+            }
+          ]
+        }
+      ]
+    },
+    "error": {
+      "description": "不可重试 ProviderError（零 token）",
+      "turns": [
+        {
+          "when": "always",
+          "events": [
+            {
+              "type": "error",
+              "message": "e2e fake: fatal provider error",
+              "retriable": false
+            }
+          ]
+        }
+      ]
+    },
+    "burn": {
+      "description": "同构两轮，但每轮 usage 200k/200k",
+      "turns": [
+        {
+          "when": "no_tool_result_in_history",
+          "events": [
+            {
+              "type": "tool_call_chunk",
+              "index": 0,
+              "id": "fake_call_1",
+              "name": "read_file",
+              "argsChunk": ""
+            },
+            {
+              "type": "tool_call_chunk",
+              "index": 0,
+              "id": null,
+              "name": null,
+              "argsChunk": "{\"path\":\""
+            },
+            {
+              "type": "tool_call_chunk",
+              "index": 0,
+              "id": null,
+              "name": null,
+              "argsChunk": "note.txt\"}"
+            },
+            {
+              "type": "usage",
+              "inputTokens": 200000,
+              "outputTokens": 200000
+            }
+          ]
+        },
+        {
+          "when": "has_tool_result_in_history",
+          "events": [
+            {
+              "type": "text_delta",
+              "text": "E2E_FAKE"
+            },
+            {
+              "type": "text_delta",
+              "text": "_DONE：任务"
+            },
+            {
+              "type": "text_delta",
+              "text": "已完成。"
+            },
+            {
+              "type": "usage",
+              "inputTokens": 200000,
+              "outputTokens": 200000
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "assertions": {
+    "tool_call_count": 3,
+    "merged_tool_args": "{\"path\":\"note.txt\"}",
+    "merged_text": "E2E_FAKE_DONE：任务已完成。",
+    "final_text": "E2E_FAKE_DONE：任务已完成。",
+    "long_reply_text": "E2E_FAKE_LINE_0：流式分片用于 SIGINT 竞态窗口。\nE2E_FAKE_LINE_1：流式分片用于 SIGINT 竞态窗口。\nE2E_FAKE_LINE_2：流式分片用于 SIGINT 竞态窗口。\nE2E_FAKE_LINE_3：流式分片用于 SIGINT 竞态窗口。\nE2E_FAKE_LINE_4：流式分片用于 SIGINT 竞态窗口。\nE2E_FAKE_LINE_5：流式分片用于 SIGINT 竞态窗口。\nE2E_FAKE_LINE_6：流式分片用于 SIGINT 竞态窗口。\nE2E_FAKE_LINE_7：流式分片用于 SIGINT 竞态窗口。\nE2E_FAKE_LINE_8：流式分片用于 SIGINT 竞态窗口。\nE2E_FAKE_LINE_9：流式分片用于 SIGINT 竞态窗口。\nE2E_FAKE_LINE_10：流式分片用于 SIGINT 竞态窗口。\nE2E_FAKE_LINE_11：流式分片用于 SIGINT 竞态窗口。\nE2E_FAKE_LINE_12：流式分片用于 SIGINT 竞态窗口。\nE2E_FAKE_LINE_13：流式分片用于 SIGINT 竞态窗口。\nE2E_FAKE_LINE_14：流式分片用于 SIGINT 竞态窗口。\nE2E_FAKE_LINE_15：流式分片用于 SIGINT 竞态窗口。\nE2E_FAKE_LINE_16：流式分片用于 SIGINT 竞态窗口。\nE2E_FAKE_LINE_17：流式分片用于 SIGINT 竞态窗口。\nE2E_FAKE_LINE_18：流式分片用于 SIGINT 竞态窗口。\nE2E_FAKE_LINE_19：流式分片用于 SIGINT 竞态窗口。\nE2E_FAKE_LINE_20：流式分片用于 SIGINT 竞态窗口。\nE2E_FAKE_LINE_21：流式分片用于 SIGINT 竞态窗口。\nE2E_FAKE_LINE_22：流式分片用于 SIGINT 竞态窗口。\nE2E_FAKE_LINE_23：流式分片用于 SIGINT 竞态窗口。\nE2E_FAKE_LINE_24：流式分片用于 SIGINT 竞态窗口。\nE2E_FAKE_LINE_25：流式分片用于 SIGINT 竞态窗口。\nE2E_FAKE_LINE_26：流式分片用于 SIGINT 竞态窗口。\nE2E_FAKE_LINE_27：流式分片用于 SIGINT 竞态窗口。\nE2E_FAKE_LINE_28：流式分片用于 SIGINT 竞态窗口。\nE2E_FAKE_LINE_29：流式分片用于 SIGINT 竞态窗口。\nE2E_FAKE_LINE_30：流式分片用于 SIGINT 竞态窗口。\nE2E_FAKE_LINE_31：流式分片用于 SIGINT 竞态窗口。\nE2E_FAKE_LINE_32：流式分片用于 SIGINT 竞态窗口。\nE2E_FAKE_LINE_33：流式分片用于 SIGINT 竞态窗口。\nE2E_FAKE_LINE_34：流式分片用于 SIGINT 竞态窗口。\nE2E_FAKE_LINE_35：流式分片用于 SIGINT 竞态窗口。\nE2E_FAKE_LINE_36：流式分片用于 SIGINT 竞态窗口。\nE2E_FAKE_LINE_37：流式分片用于 SIGINT 竞态窗口。\nE2E_FAKE_LINE_38：流式分片用于 SIGINT 竞态窗口。\nE2E_FAKE_LINE_39：流式分片用于 SIGINT 竞态窗口。",
+    "fake_modes": [
+      "burn",
+      "error",
+      "scripted"
+    ]
+  }
+}

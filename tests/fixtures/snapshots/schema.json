@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://delta.local/lg-event-snapshot-v1",
+  "title": "Q3 AgentEvent 契约快照（lg-event-snapshot-v1）",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "legacy_commit",
+    "provenance",
+    "signatures",
+    "scenes",
+    "confirm_flow"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "lg-event-snapshot-v1"
+    },
+    "legacy_commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "legacy_root": {
+      "type": "string"
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "signatures": {
+      "type": "object",
+      "required": ["AgentEvent"],
+      "properties": {
+        "AgentEvent": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/fieldSignature"
+          }
+        }
+      }
+    },
+    "scenes": {
+      "type": "object",
+      "required": ["scripted", "error", "burn"],
+      "properties": {
+        "scripted": {
+          "$ref": "#/$defs/eventList"
+        },
+        "error": {
+          "$ref": "#/$defs/eventList"
+        },
+        "burn": {
+          "$ref": "#/$defs/eventList"
+        }
+      }
+    },
+    "confirm_flow": {
+      "$ref": "#/$defs/eventList"
+    }
+  },
+  "$defs": {
+    "fieldSignature": {
+      "type": "object",
+      "required": ["alias", "annotation", "required", "default"],
+      "properties": {
+        "alias": {"type": "string"},
+        "annotation": {"type": "string"},
+        "required": {"type": "boolean"},
+        "default": {"type": "string"}
+      }
+    },
+    "eventList": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/event"}
+    },
+    "event": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "text_delta",
+            "thinking_delta",
+            "tool_call_start",
+            "tool_result",
+            "confirm_request",
+            "budget_warning",
+            "compact_start",
+            "compact_done",
+            "usage_summary",
+            "error",
+            "done"
+          ]
+        },
+        "turn": {"type": ["integer", "null"]},
+        "text": {"type": ["string", "null"]},
+        "call": {"type": ["object", "null"]},
+        "result": {"type": ["object", "null"]},
+        "ms": {"type": ["integer", "null"]},
+        "request": {"type": ["object", "null"]},
+        "usedPct": {"type": ["number", "null"]},
+        "beforeTokens": {"type": ["integer", "null"]},
+        "afterTokens": {"type": ["integer", "null"]},
+        "usage": {"type": ["object", "null"]},
+        "error": {"type": ["object", "null"]}
+      }
+    }
+  }
+}

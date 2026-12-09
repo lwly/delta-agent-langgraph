@@ -1,0 +1,125 @@
+%% T10 (M4) class diagram — host 传输层 + core M4 增量（详见 docs/tasks-t10-m4.md A3）
+classDiagram
+    direction LR
+
+    %% ===== host =====
+    class HostDeps {
+        +service: AgentService
+        +hub: SessionHub
+        +runtime: SessionRuntime
+        +web_dist_dir: Path?
+        +create(model, registry, limits, assembler, compressor, checkpointer) HostDeps
+    }
+    class App {
+        <<FastAPI>>
+        +create_app(deps) FastAPI
+        -error_shape(e) dict
+        -degrade_501(table)
+    }
+    class SessionHub {
+        -tasks: dict~str, asyncio.Task~
+        -subscribers: dict~str, set~
+        -pending_confirms: dict~str, PendingConfirm~
+        -pending_asks: dict~str, AskFuture~
+        -confirm_counts: dict~str, int~
+        +send(session_id, input)
+        +abort(session_id) bool
+        +pause(session_id) bool
+        +confirm(session_id, request_id, decision) bool
+        +answer(session_id, request_id, answer) bool
+        +is_running / is_paused(session_id) bool
+        +subscribe(session_id) AsyncIterator
+        +publish(session_id, hub_event) void
+        -drain_and_resume(session_id) void
+    }
+    class PendingConfirm {
+        +request_id: str
+        +index: int
+        +tool: str
+        +decision: ConfirmDecision?
+    }
+    class WireAdapter {
+        -call_book: dict~str, dict~
+        -last_turn: int?
+        +translate(events) AsyncIterator~dict~
+        -map_tool_call(call) dict
+        -map_budget_warning(ev) list~dict~
+    }
+    class SseChannel {
+        -queue: asyncio.Queue
+        +push(hub_event) void
+        +stream() AsyncIterator~str~
+    }
+    class StaticHost {
+        +try_serve(web_dist_dir, path, accept_encoding) Response?
+    }
+    class HostDto {
+        <<静态映射助手>>
+        +session_row / project_row / chat_message
+        +run_summary / run_timeline
+        +memory_item / skill_view
+    }
+    App --> HostDeps : Depends
+    App --> StaticHost
+    SessionHub *-- PendingConfirm
+    SessionHub --> WireAdapter : send 流整形
+    SessionHub --> SseChannel : publish
+    SessionHub ..> AgentService : send/continue_run
+
+    %% ===== core M4 增量 =====
+    class MemoryStore {
+        +quota: int = 200
+        +save(project_id, layer, content, keywords?) MemoryEntry
+        +recall(query, project_id?, layers?, limit=5) list~MemoryEntry~
+        +top(project_id?, limit=5) list~MemoryEntry~
+    }
+    class MemoryEntry {
+        +id / project_id / layer / content
+        +keywords: list~str~ / score: float
+        +access_count / last_accessed_at
+    }
+    class Layer1Memory { +save_fact / +recall }
+    class Layer2Memory { +write / +recall }
+    class Layer3Memory { +save_note / +recall }
+    class SkillState {
+        -_skills: dict~str, SkillDef~
+        -_loaded: dict~str, SkillDef~
+        +names / +listings
+        +load(name) str
+        +unload(name) str
+        +loaded_texts() list~str~
+    }
+    class SkillDef {
+        +name / description / body
+        +triggers / tools_allowlist
+        +path / source
+    }
+    class SearchService {
+        +search(query, project_id?, limit=20) list~SearchHit~
+        +semantic(query) tuple
+    }
+    class SessionRuntime {
+        +skill_state(session_id, project_root) SkillState
+        +memory(session_id) MemoryStore
+    }
+    class ToolContext {
+        +memory: Any? = None
+        +skills: Any? = None
+    }
+    class MemorySkillTools {
+        <<save_memory recall_memory load_skill unload_skill>>
+        +danger = "safe"
+    }
+    class LlmNode {
+        +PromptContext(skill_listings, loaded_skills, memory_entries)
+    }
+    MemoryStore --> MemoryEntry
+    Layer1Memory --> MemoryStore
+    Layer2Memory --> MemoryStore
+    Layer3Memory --> MemoryStore
+    SessionRuntime o-- SkillState
+    SessionRuntime o-- MemoryStore
+    MemorySkillTools --> MemoryStore
+    MemorySkillTools --> SkillState
+    LlmNode ..> SessionRuntime : 闭包读取
+    ToolContext ..> MemorySkillTools : ctx.memory/ctx.skills

@@ -1,0 +1,13 @@
+[project]
+name = "delta-agent-langgraph-shared"
+version = "0.1.0"
+description = "LangGraph 版跨包协议层：事件模型、基础类型、配置路径、错误分层"
+requires-python = ">=3.11"
+dependencies = ["pydantic>=2.7"]
+
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/delta_agent_langgraph_shared"]

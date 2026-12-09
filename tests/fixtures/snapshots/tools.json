@@ -1,0 +1,256 @@
+{
+  "source": "delta_agent_core.tools.builtin (legacy venv)",
+  "tools": [
+    {
+      "danger": "safe",
+      "description": "读取项目中的文本文件，可按行范围读取（行号从 1 开始，含端点）。",
+      "name": "read_file",
+      "schema": {
+        "properties": {
+          "limit": {
+            "description": "max lines to read",
+            "type": "number"
+          },
+          "offset": {
+            "description": "start line (1-based)",
+            "type": "number"
+          },
+          "path": {
+            "description": "file path relative to project root",
+            "type": "string"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "danger": "confirm",
+      "description": "在项目内创建或覆盖文件，写入给定内容。",
+      "name": "write_file",
+      "schema": {
+        "properties": {
+          "content": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path",
+          "content"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "danger": "confirm",
+      "description": "替换文件中的一处精确字符串。old_string 必须在文件中唯一匹配。",
+      "name": "edit_file",
+      "schema": {
+        "properties": {
+          "new_string": {
+            "type": "string"
+          },
+          "old_string": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path",
+          "old_string",
+          "new_string"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "danger": "safe",
+      "description": "列出目录树，最多到指定深度（默认 2 层）。",
+      "name": "list_dir",
+      "schema": {
+        "properties": {
+          "depth": {
+            "type": "number"
+          },
+          "path": {
+            "description": "directory relative to project root (default \".\")",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "danger": "safe",
+      "description": "按 glob 模式查找文件（支持 ** 和 *），以项目根为起点。",
+      "name": "glob_search",
+      "schema": {
+        "properties": {
+          "path": {
+            "description": "root for the search (default \".\")",
+            "type": "string"
+          },
+          "pattern": {
+            "description": "e.g. \"src/**/*.ts\"",
+            "type": "string"
+          }
+        },
+        "required": [
+          "pattern"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "danger": "safe",
+      "description": "用正则表达式搜索文件内容，返回 \"路径:行号: 文本\" 形式的匹配。",
+      "name": "grep_search",
+      "schema": {
+        "properties": {
+          "glob": {
+            "description": "optional filename glob filter, e.g. \"*.ts\"",
+            "type": "string"
+          },
+          "path": {
+            "description": "root for the search (default \".\")",
+            "type": "string"
+          },
+          "pattern": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "pattern"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "danger": "confirm",
+      "description": "在项目目录中执行 shell 命令。高危工具：默认需要用户确认。",
+      "name": "run_command",
+      "schema": {
+        "properties": {
+          "command": {
+            "type": "string"
+          },
+          "cwd": {
+            "description": "relative directory to run in (default project root)",
+            "type": "string"
+          },
+          "description": {
+            "description": "short description of the command (background mode)",
+            "type": "string"
+          },
+          "run_in_background": {
+            "description": "run in background (F-54): returns a bg_* handle immediately; poll output with task_output",
+            "type": "boolean"
+          },
+          "timeout": {
+            "description": "timeout in ms (default 120000, max 600000)",
+            "type": "number"
+          }
+        },
+        "required": [
+          "command"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "danger": "confirm",
+      "description": "探测并运行项目测试套件（npm/vitest/jest/pytest/cargo/go）。",
+      "name": "run_tests",
+      "schema": {
+        "properties": {
+          "filter": {
+            "description": "optional test name/file filter",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "danger": "safe",
+      "description": "通过 HTTP(S) 抓取网页并返回其文本内容。",
+      "name": "web_fetch",
+      "schema": {
+        "properties": {
+          "url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "danger": "safe",
+      "description": "维护当前任务的待办清单。每次传入完整列表；状态：pending/in_progress/done。",
+      "name": "todo_write",
+      "schema": {
+        "properties": {
+          "todos": {
+            "items": {
+              "properties": {
+                "content": {
+                  "type": "string"
+                },
+                "status": {
+                  "enum": [
+                    "pending",
+                    "in_progress",
+                    "done"
+                  ],
+                  "type": "string"
+                }
+              },
+              "required": [
+                "content",
+                "status"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "todos"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "danger": "safe",
+      "description": "向用户提出澄清性问题并阻塞等待回答。请节制使用。",
+      "name": "ask_user",
+      "schema": {
+        "properties": {
+          "options": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "question": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "question"
+        ],
+        "type": "object"
+      }
+    }
+  ]
+}

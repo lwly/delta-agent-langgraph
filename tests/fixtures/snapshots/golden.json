@@ -1,0 +1,446 @@
+{
+  "confirm_flow": [
+    {
+      "afterTokens": null,
+      "beforeTokens": null,
+      "call": {
+        "arguments": "{\"path\":\"a.txt\"}",
+        "id": "c1",
+        "name": "write_file"
+      },
+      "error": null,
+      "ms": null,
+      "request": null,
+      "result": null,
+      "text": null,
+      "turn": 1,
+      "type": "tool_call_start",
+      "usage": null,
+      "usedPct": null
+    },
+    {
+      "afterTokens": null,
+      "beforeTokens": null,
+      "call": null,
+      "error": null,
+      "ms": null,
+      "request": {
+        "args": {
+          "path": "a.txt"
+        },
+        "id": "r1",
+        "reason": "写文件需确认",
+        "tool": "write_file"
+      },
+      "result": null,
+      "text": null,
+      "turn": 1,
+      "type": "confirm_request",
+      "usage": null,
+      "usedPct": null
+    },
+    {
+      "afterTokens": null,
+      "beforeTokens": null,
+      "call": null,
+      "error": null,
+      "ms": null,
+      "request": null,
+      "result": {
+        "callId": "c1",
+        "error": null,
+        "ok": true,
+        "output": "ok"
+      },
+      "text": null,
+      "turn": 1,
+      "type": "tool_result",
+      "usage": null,
+      "usedPct": null
+    },
+    {
+      "afterTokens": null,
+      "beforeTokens": null,
+      "call": null,
+      "error": null,
+      "ms": null,
+      "request": null,
+      "result": null,
+      "text": null,
+      "turn": 1,
+      "type": "usage_summary",
+      "usage": {
+        "cost": 0.0,
+        "inputTokens": 100,
+        "outputTokens": 20
+      },
+      "usedPct": null
+    },
+    {
+      "afterTokens": null,
+      "beforeTokens": null,
+      "call": null,
+      "error": null,
+      "ms": null,
+      "request": null,
+      "result": null,
+      "text": null,
+      "turn": 1,
+      "type": "done",
+      "usage": {
+        "cost": 0.0,
+        "inputTokens": 100,
+        "outputTokens": 20
+      },
+      "usedPct": null
+    }
+  ],
+  "legacy_commit": "ad396e47a666ccdfb312771762282549a0eedda5",
+  "legacy_root": "~/work/project/delta-agent-python",
+  "provenance": {
+    "confirm_flow": "旧版 shared 模型 + 设计 §2.6 顺序契约合成",
+    "scenes": "delta_agent_core.engine.react.ReactEngine（旧版 venv 实际运行）",
+    "signatures": "delta_agent_shared.events.AgentEvent.model_fields"
+  },
+  "scenes": {
+    "burn": [
+      {
+        "afterTokens": null,
+        "beforeTokens": null,
+        "call": {
+          "arguments": "{\"path\": \"note.txt\"}",
+          "id": "c1",
+          "name": "read_file"
+        },
+        "error": null,
+        "ms": null,
+        "request": null,
+        "result": null,
+        "text": null,
+        "turn": 1,
+        "type": "tool_call_start",
+        "usage": null,
+        "usedPct": null
+      },
+      {
+        "afterTokens": null,
+        "beforeTokens": null,
+        "call": null,
+        "error": null,
+        "ms": null,
+        "request": null,
+        "result": {
+          "callId": "c1",
+          "error": null,
+          "ok": true,
+          "output": "e2e note content"
+        },
+        "text": null,
+        "turn": 1,
+        "type": "tool_result",
+        "usage": null,
+        "usedPct": null
+      },
+      {
+        "afterTokens": null,
+        "beforeTokens": null,
+        "call": null,
+        "error": null,
+        "ms": null,
+        "request": null,
+        "result": null,
+        "text": null,
+        "turn": 2,
+        "type": "budget_warning",
+        "usage": null,
+        "usedPct": 1.2
+      },
+      {
+        "afterTokens": null,
+        "beforeTokens": null,
+        "call": null,
+        "error": null,
+        "ms": null,
+        "request": null,
+        "result": null,
+        "text": "Token 预算耗尽：已用 120/100",
+        "turn": 2,
+        "type": "text_delta",
+        "usage": null,
+        "usedPct": null
+      },
+      {
+        "afterTokens": null,
+        "beforeTokens": null,
+        "call": null,
+        "error": null,
+        "ms": null,
+        "request": null,
+        "result": null,
+        "text": null,
+        "turn": 2,
+        "type": "usage_summary",
+        "usage": {
+          "cost": 0.0,
+          "inputTokens": 100,
+          "outputTokens": 20
+        },
+        "usedPct": null
+      },
+      {
+        "afterTokens": null,
+        "beforeTokens": null,
+        "call": null,
+        "error": null,
+        "ms": null,
+        "request": null,
+        "result": null,
+        "text": null,
+        "turn": 2,
+        "type": "done",
+        "usage": {
+          "cost": 0.0,
+          "inputTokens": 100,
+          "outputTokens": 20
+        },
+        "usedPct": null
+      }
+    ],
+    "error": [
+      {
+        "afterTokens": null,
+        "beforeTokens": null,
+        "call": null,
+        "error": {
+          "fatal": false,
+          "message": "e2e fake: fatal provider error",
+          "retriable": false
+        },
+        "ms": null,
+        "request": null,
+        "result": null,
+        "text": null,
+        "turn": 1,
+        "type": "error",
+        "usage": null,
+        "usedPct": null
+      },
+      {
+        "afterTokens": null,
+        "beforeTokens": null,
+        "call": null,
+        "error": null,
+        "ms": null,
+        "request": null,
+        "result": null,
+        "text": "上游调用失败，终止",
+        "turn": 1,
+        "type": "text_delta",
+        "usage": null,
+        "usedPct": null
+      },
+      {
+        "afterTokens": null,
+        "beforeTokens": null,
+        "call": null,
+        "error": null,
+        "ms": null,
+        "request": null,
+        "result": null,
+        "text": null,
+        "turn": 1,
+        "type": "usage_summary",
+        "usage": {
+          "cost": 0.0,
+          "inputTokens": 0,
+          "outputTokens": 0
+        },
+        "usedPct": null
+      },
+      {
+        "afterTokens": null,
+        "beforeTokens": null,
+        "call": null,
+        "error": null,
+        "ms": null,
+        "request": null,
+        "result": null,
+        "text": null,
+        "turn": 1,
+        "type": "done",
+        "usage": {
+          "cost": 0.0,
+          "inputTokens": 0,
+          "outputTokens": 0
+        },
+        "usedPct": null
+      }
+    ],
+    "scripted": [
+      {
+        "afterTokens": null,
+        "beforeTokens": null,
+        "call": {
+          "arguments": "{\"path\": \"note.txt\"}",
+          "id": "c1",
+          "name": "read_file"
+        },
+        "error": null,
+        "ms": null,
+        "request": null,
+        "result": null,
+        "text": null,
+        "turn": 1,
+        "type": "tool_call_start",
+        "usage": null,
+        "usedPct": null
+      },
+      {
+        "afterTokens": null,
+        "beforeTokens": null,
+        "call": null,
+        "error": null,
+        "ms": null,
+        "request": null,
+        "result": {
+          "callId": "c1",
+          "error": null,
+          "ok": true,
+          "output": "e2e note content"
+        },
+        "text": null,
+        "turn": 1,
+        "type": "tool_result",
+        "usage": null,
+        "usedPct": null
+      },
+      {
+        "afterTokens": null,
+        "beforeTokens": null,
+        "call": null,
+        "error": null,
+        "ms": null,
+        "request": null,
+        "result": null,
+        "text": "E2E_FAKE_DONE：任务已完成。",
+        "turn": 2,
+        "type": "text_delta",
+        "usage": null,
+        "usedPct": null
+      },
+      {
+        "afterTokens": null,
+        "beforeTokens": null,
+        "call": null,
+        "error": null,
+        "ms": null,
+        "request": null,
+        "result": null,
+        "text": null,
+        "turn": 2,
+        "type": "usage_summary",
+        "usage": {
+          "cost": 0.0,
+          "inputTokens": 200,
+          "outputTokens": 40
+        },
+        "usedPct": null
+      },
+      {
+        "afterTokens": null,
+        "beforeTokens": null,
+        "call": null,
+        "error": null,
+        "ms": null,
+        "request": null,
+        "result": null,
+        "text": null,
+        "turn": 2,
+        "type": "done",
+        "usage": {
+          "cost": 0.0,
+          "inputTokens": 200,
+          "outputTokens": 40
+        },
+        "usedPct": null
+      }
+    ]
+  },
+  "schema_version": "lg-event-snapshot-v1",
+  "signatures": {
+    "AgentEvent": {
+      "after_tokens": {
+        "alias": "afterTokens",
+        "annotation": "int | None",
+        "default": "None",
+        "required": false
+      },
+      "before_tokens": {
+        "alias": "beforeTokens",
+        "annotation": "int | None",
+        "default": "None",
+        "required": false
+      },
+      "call": {
+        "alias": "call",
+        "annotation": "delta_agent_shared.types.ToolCall | None",
+        "default": "None",
+        "required": false
+      },
+      "error": {
+        "alias": "error",
+        "annotation": "delta_agent_shared.types.AgentError | None",
+        "default": "None",
+        "required": false
+      },
+      "ms": {
+        "alias": "ms",
+        "annotation": "int | None",
+        "default": "None",
+        "required": false
+      },
+      "request": {
+        "alias": "request",
+        "annotation": "delta_agent_shared.types.ConfirmRequest | None",
+        "default": "None",
+        "required": false
+      },
+      "result": {
+        "alias": "result",
+        "annotation": "delta_agent_shared.types.ToolResult | None",
+        "default": "None",
+        "required": false
+      },
+      "text": {
+        "alias": "text",
+        "annotation": "str | None",
+        "default": "None",
+        "required": false
+      },
+      "turn": {
+        "alias": "turn",
+        "annotation": "int | None",
+        "default": "None",
+        "required": false
+      },
+      "type": {
+        "alias": "type",
+        "annotation": "typing.Literal['text_delta', 'thinking_delta', 'tool_call_start', 'tool_result', 'confirm_request', 'budget_warning', 'compact_start', 'compact_done', 'usage_summary', 'error', 'done']",
+        "default": "PydanticUndefined",
+        "required": true
+      },
+      "usage": {
+        "alias": "usage",
+        "annotation": "delta_agent_shared.types.UsageSummary | None",
+        "default": "None",
+        "required": false
+      },
+      "used_pct": {
+        "alias": "usedPct",
+        "annotation": "float | None",
+        "default": "None",
+        "required": false
+      }
+    }
+  }
+}

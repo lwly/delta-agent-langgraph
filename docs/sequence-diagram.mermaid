@@ -1,0 +1,36 @@
+%% T10 (M4) sequence diagram — Web 消息 → SSE 流 → confirm POST → resume（详见 docs/tasks-t10-m4.md A4.1）
+sequenceDiagram
+    autonumber
+    participant V as Vue(dist)
+    participant API as host routes(FastAPI)
+    participant HUB as SessionHub
+    participant AD as WireAdapter
+    participant SSE as SseChannel
+    participant SVC as AgentService
+    participant G as LangGraph(confirm 节点 interrupt)
+    participant DB as agent.db
+
+    V->>API: POST /api/sessions/:id/messages {input}
+    API->>HUB: send(session_id, input)
+    HUB-->>API: 202 {ok:true, running:true}（运行中 → 409）
+    HUB->>SSE: publish state{running:true, paused:false}
+    HUB->>SVC: 起后台 task：service.send(session_id, text)
+    SVC->>DB: append(user) → hydrate → astream
+    loop 事件流
+        SVC-->>AD: AgentEvent(11 类内部事件 + 实时落库管线照常)
+        AD->>HUB: TS HubEvent（text_delta/tool_call_start/tool_result/…）
+        HUB->>SSE: data: {…}\n\n（每订阅者独立队列）
+        SSE-->>V: 流式事件（Vue chat store 消费）
+    end
+    G->>AD: interrupt(requests=[ConfirmRequest r1..rk])
+    AD->>HUB: confirm_request×k + 登记 pending_confirms，count=k
+    HUB->>SSE: confirm_request {request}
+    V->>API: POST /confirm {requestId, decision:{kind:...}}
+    API->>HUB: confirm(...) → 登记 decision
+    Note over HUB: 全部 k 个 pending 有答案 → 一次 resume
+    HUB->>SVC: continue_run(session_id, Command(resume=[ConfirmResult…按 index 排序]))
+    SVC->>G: astream(Command(resume=[...]), 同 config)
+    G-->>AD: tools 执行 → tool_result → … → usage_summary → done
+    AD->>HUB: wire 事件（usage_summary→usage、done{usage}）
+    HUB->>SSE: … → done → state{running:false}
+    SSE-->>V: Vue 收 done → after=lastSeq 增量拉取落库消息

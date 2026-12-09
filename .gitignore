@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+dist/
+build/
+
+# 测试 / 工具产物
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# M4（B3-5）：Vue 构建产物 fixture 不入库（scripts/fetch_web_dist.py 拷贝产物）
+tests/fixtures/web_dist/*
+!tests/fixtures/web_dist/.gitkeep
+
+# 本地运行产物
+web-dist/
+*.log
+agent.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# 系统 / 本地环境
+.DS_Store
+.workbuddy/
