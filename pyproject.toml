@@ -12,7 +12,8 @@ dependencies = []
 package = false
 
 [tool.uv.workspace]
-members = ["packages/*"]
+# 显式列出 Python 包：packages/{web,desktop} 是 Node 包（pnpm workspace），不进 uv workspace
+members = ["packages/shared", "packages/core", "packages/cli", "packages/host"]
 
 [tool.uv.sources]
 delta-agent-langgraph-shared = { workspace = true }
@@ -43,6 +44,7 @@ dev = [
     "langchain-mcp-adapters>=0.3.2,<0.4",
     "fastapi>=0.115,<0.116",
     "uvicorn[standard]>=0.34,<0.35",
+    "pyinstaller>=6.22.3",
 ]
 
 [tool.pytest.ini_options]

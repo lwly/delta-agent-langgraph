@@ -1,0 +1,34 @@
+# delta-agent-langgraph 桌面壳打包配置（electron-builder）
+# 签名/公证挂起（发布前补齐）：mac 需 Developer ID + notarize
+appId: com.delta.agent.langgraph
+productName: delta-agent
+npmRebuild: false
+directories:
+  output: release
+files:
+  - dist/**
+  - package.json
+  # 托盘/窗口图标缺失会导致打包形态下图标解析失败，一并打入
+  - icons/icon.png
+  - "!**/*.timestamp-*.mjs"
+  - "!**/node_modules/**/{test,tests,__tests__,examples,example,docs,benchmark,benchmarks}/**"
+  - "!**/node_modules/**/*.test.*"
+  - "!**/node_modules/**/*.spec.*"
+extraResources:
+  # Vue 控制台构建产物（先 pnpm --filter @delta/web build）
+  - from: ../web/dist
+    to: web
+  # PyInstaller 后端（先跑 scripts/build-backend.sh 构建 + ad-hoc 签名）
+  - from: backend/dist/delta-lg-backend
+    to: backend/delta-lg-backend
+mac:
+  target: dmg
+  category: public.app-category.developer-tools
+  icon: icons/icon.icns
+  # 签名挂起：证书到位后补 identity 与 notarize 段
+win:
+  target: nsis
+  icon: icons/icon.ico
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true

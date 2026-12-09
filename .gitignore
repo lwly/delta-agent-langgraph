@@ -28,3 +28,11 @@ agent.db
 # 系统 / 本地环境
 .DS_Store
 .workbuddy/
+
+# Node（web 控制台 + Electron 桌面壳）
+node_modules/
+packages/desktop/release/
+packages/desktop/backend/dist/
+
+# 图像生成中间产物
+generated-images/

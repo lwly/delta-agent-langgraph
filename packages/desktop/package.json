@@ -1,0 +1,20 @@
+{
+  "name": "@delta/desktop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "delta-agent-langgraph 桌面壳（Electron：托管 web 控制台构建产物，可打 DMG）",
+  "type": "module",
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "start": "pnpm run build && electron .",
+    "dist": "pnpm run build && electron-builder --config electron-builder.yml"
+  },
+  "devDependencies": {
+    "@types/node": "^22.8.0",
+    "electron": "^38.2.0",
+    "electron-builder": "^25.1.8",
+    "typescript": "^5.6.3"
+  }
+}

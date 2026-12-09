@@ -1,0 +1,19 @@
+{
+  "name": "delta-agent-langgraph",
+  "private": true,
+  "version": "0.1.0",
+  "description": "delta-agent-langgraph —— LangGraph/LangGraph 底座的 delta-agent 实现（web 控制台 + Electron 桌面壳）",
+  "packageManager": "pnpm@9.15.9",
+  "engines": {
+    "node": ">=20.3"
+  },
+  "scripts": {
+    "dev:web": "pnpm --filter @delta/web dev",
+    "build:web": "pnpm --filter @delta/web build",
+    "desktop:dev": "pnpm --filter @delta/web build && pnpm --filter @delta/desktop start",
+    "desktop:pack": "pnpm --filter @delta/web build && pnpm --filter @delta/desktop dist"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3"
+  }
+}
